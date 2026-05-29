@@ -1,0 +1,79 @@
+.fire {
+  font-size: 4px;
+  filter: blur(0.05em);
+  position: absolute;
+  width: 8em;
+  height: 12em;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.ball {
+  position: absolute;
+  bottom: 0.5em;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 3em;
+  height: 3em;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 32%,
+    #ffffff 0%,
+    #fff5a0 12%,
+    hsl(45, 100%, 65%) 28%,
+    hsl(22, 100%, 52%) 50%,
+    hsl(8, 100%, 38%) 70%,
+    rgba(120, 8, 0, 0.45) 86%,
+    transparent 100%
+  );
+  box-shadow:
+    0 0 1em 0.5em rgba(255, 120, 0, 0.6),
+    0 0 2.5em 1.2em rgba(255, 50, 0, 0.2);
+  animation: pulse 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from {
+    transform: translateX(-50%) scale(0.94);
+    opacity: 0.88;
+    box-shadow:
+      0 0 0.8em 0.4em rgba(255, 120, 0, 0.5),
+      0 0 2em 1em rgba(255, 50, 0, 0.15);
+  }
+  to {
+    transform: translateX(-50%) scale(1.06);
+    opacity: 1;
+    box-shadow:
+      0 0 1.4em 0.7em rgba(255, 140, 0, 0.75),
+      0 0 3em 1.5em rgba(255, 60, 0, 0.3);
+  }
+}
+
+.particle {
+  animation: rise 1s ease-in infinite;
+  background-image: radial-gradient(
+    hsl(45, 100%, 80%) 0%,
+    hsl(22, 100%, 55%) 30%,
+    rgba(255, 60, 0, 0) 70%
+  );
+  border-radius: 50%;
+  opacity: 0;
+  position: absolute;
+  bottom: 0;
+  width: 3em;
+  height: 3em;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8em) scale(0);
+  }
+}

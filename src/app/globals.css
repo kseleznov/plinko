@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+:root {
+  --light: #ffffff;
+  --dark: #000000;
+  --gray: #a6aab0;
+  --border-color: #2a2f3e;
+  --green: #00c950;
+}
+
+@theme {
+  --color-light: var(--light);
+  --color-dark: var(--dark);
+  --color-gray: var(--gray);
+  --color-border-color: var(--border-color);
+  --color-green: var(--green);
+}
+
+html {
+  height: 100%;
+  background-color: #0f1419;
+}
+
+body {
+  height: 100%;
+}
